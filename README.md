@@ -1,59 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestion scolaire
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Application Laravel 12 pour gérer les élèves, enseignants, classes, matières et notes. L’authentification est fournie par Laravel Breeze et la base locale utilise SQLite.
 
-## About Laravel
+## Installation
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Prérequis : PHP 8.2+, Composer, Node.js et npm.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```powershell
+composer install
+Copy-Item .env.example .env
+php artisan key:generate
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Si `.env` existe déjà, ne le remplace pas : vérifie seulement que `APP_KEY` est défini et que `DB_CONNECTION=sqlite`.
 
-## Learning Laravel
+Ouvre ensuite `http://127.0.0.1:8000`, crée un compte, puis connecte-toi. Les écrans élèves, enseignants, classes, matières et notes sont accessibles après connexion.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Pour le développement front-end, lance `npm run dev` dans un second terminal. Pour exécuter les tests : `php artisan test`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Site public
 
-## Laravel Sponsors
+La page d’accueil présente le logiciel et ses fonctionnalités, avec des liens vers la connexion et l’inscription. Les liens de navigation font défiler les sections À propos, Fonctionnalités, Services, Blog, FAQ et Contact; les données de l’application restent derrière l’authentification.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Le formulaire de contact envoie un courriel à l’adresse configurée dans les paramètres de l’établissement. Le blog public permet de rechercher et filtrer les articles publiés; les administrateurs peuvent rédiger, planifier, modifier et supprimer les articles.
 
-### Premium Partners
+## Présences
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Le menu **Présences** permet de faire l’appel d’une classe pour une date donnée, de marquer les élèves présents, absents, en retard ou partis avant l’heure, et d’ajouter une justification ou une remarque. L’historique est filtrable par date et par classe.
 
-## Contributing
+Le menu **Admissions** permet d’enregistrer les candidatures, de les accepter ou de les refuser, puis de créer automatiquement l’élève inscrit avec son matricule et les coordonnées de son parent ou tuteur.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Le menu **Parents et tuteurs** permet de gérer les coordonnées des responsables et de relier un même parent à plusieurs élèves.
 
-## Code of Conduct
+Le menu **Années scolaires** permet de gérer les dates, le statut d’ouverture ou de clôture et de sélectionner une seule année en cours.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Le menu **Programmes scolaires** permet de structurer les séquences d’apprentissage par classe, matière et année, avec objectifs, contenu, durée, méthodes d’évaluation et statut de publication.
 
-## Security Vulnerabilities
+Le menu **Frais et paiements** permet de définir des frais par classe et année scolaire, d’enregistrer des paiements partiels sans dépasser le solde dû, et d’imprimer un reçu numéroté.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Le menu **Dépenses et comptabilité** permet de consigner les dépenses par catégorie, date, fournisseur et référence; le tableau des frais affiche aussi le total des dépenses enregistrées.
 
-## License
+Le menu **Emplois du temps** permet d’affecter un cours à une classe, une matière, un enseignant, un jour et une salle. Les chevauchements de classe, d’enseignant ou de salle sont refusés.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Le menu **Examens** permet de planifier les épreuves, d’y rattacher les notes, puis de publier les résultats après la saisie d’au moins une note.
+
+Le menu **Bibliothèque** gère le catalogue, les exemplaires disponibles, les prêts et les retours, avec indication des prêts en retard.
+
+Les menus **Personnel**, **Équipements** et **Communications** permettent respectivement de gérer les membres du personnel, l’inventaire du matériel et les annonces ciblées par public. Les annonces publiées peuvent être envoyées par courriel aux adresses enregistrées pour leur audience; un journal évite les renvois en double. Un serveur SMTP doit être configuré pour une livraison réelle.
+
+Le **Transport scolaire** suit les circuits, leurs capacités et les élèves affectés. La **Cantine** gère les menus, les portions disponibles, les commandes et leur état de paiement.
+
+La **Paie du personnel** suit les fiches par mois, les retenues, les montants nets et la confirmation du règlement. Les **Congés du personnel** enregistrent les demandes et leurs décisions, en refusant les périodes qui se chevauchent. La section Transport inclut aussi un calendrier de maintenance des véhicules et le suivi des coûts.
+
+Le tableau **Rapports et statistiques** affiche les effectifs par classe, les présences et un résumé financier filtrable par dates.
+
+Les **Paramètres** permettent de configurer l’identité de l’établissement, ses coordonnées, la devise et le barème maximal.
+
+Le menu **Bulletins** calcule les moyennes pondérées par coefficient, classe les élèves d’une classe et permet l’impression ou l’enregistrement en PDF depuis le navigateur, avec filtre de période.
+
+La section **Utilisateurs et permissions**, réservée aux administrateurs, permet de créer, modifier et supprimer les comptes et d’attribuer un rôle (administrateur, enseignant, comptable, bibliothécaire ou personnel scolaire). Les accès aux modules sont contrôlés côté serveur selon le rôle. Les comptes existants lors de la migration deviennent administrateurs; les inscriptions publiques reçoivent le rôle enseignant.
+
+Les rapports permettent l’export CSV des élèves, des présences, des paiements et des dépenses. Les permissions filtrent les modules visibles dans le menu et contrôlent également leur accès côté serveur.
+
+Certaines fonctions restent à développer, notamment les portails personnalisés parent/élève/enseignant, l’envoi SMS et les sauvegardes automatisées.
+
+## Dépannage du serveur local
+
+Si `php artisan serve` ne peut pas écouter sur les ports 8000 à 8010, essaie un autre port disponible :
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8080
+```
+
+Ouvre alors `http://127.0.0.1:8080`. Si ce port est occupé, remplace `8080` par un autre port libre.

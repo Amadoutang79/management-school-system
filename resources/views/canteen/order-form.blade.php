@@ -1,0 +1,13 @@
+<x-app-layout>
+    <x-slot name="header"><h2 class="text-xl font-semibold leading-tight text-gray-800">Enregistrer une commande de cantine</h2></x-slot>
+    <div class="py-8"><div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <form method="POST" action="{{ route('canteen.orders.store') }}" class="space-y-5 rounded-lg bg-white p-6 shadow-sm">
+            @csrf
+            <div><label for="canteen_menu_id" class="mb-1 block text-sm font-medium text-gray-700">Menu</label><select id="canteen_menu_id" name="canteen_menu_id" required class="block w-full rounded-md border-gray-300 shadow-sm"><option value="">— Sélectionner —</option>@foreach ($menus as $menu)<option value="{{ $menu->id }}" @selected((string) old('canteen_menu_id') === (string) $menu->id)>{{ $menu->menu_date->format('d/m/Y') }} — {{ $menu->name }} ({{ number_format((float) $menu->price, 2, ',', ' ') }})</option>@endforeach</select>@error('canteen_menu_id')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="student_id" class="mb-1 block text-sm font-medium text-gray-700">Élève</label><select id="student_id" name="student_id" required class="block w-full rounded-md border-gray-300 shadow-sm"><option value="">— Sélectionner —</option>@foreach ($students as $student)<option value="{{ $student->id }}" @selected((string) old('student_id') === (string) $student->id)>{{ $student->name }}</option>@endforeach</select>@error('student_id')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="quantity" class="mb-1 block text-sm font-medium text-gray-700">Nombre de portions</label><input id="quantity" name="quantity" type="number" min="1" step="1" value="{{ old('quantity', 1) }}" required class="block w-full rounded-md border-gray-300 shadow-sm">@error('quantity')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="amount_paid" class="mb-1 block text-sm font-medium text-gray-700">Montant déjà payé</label><input id="amount_paid" name="amount_paid" type="number" min="0" step="0.01" value="{{ old('amount_paid', 0) }}" class="block w-full rounded-md border-gray-300 shadow-sm">@error('amount_paid')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div class="flex justify-end gap-3"><a href="{{ route('canteen.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700">Annuler</a><button class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Enregistrer la commande</button></div>
+        </form>
+    </div></div>
+</x-app-layout>

@@ -1,0 +1,13 @@
+<x-app-layout>
+    <x-slot name="header"><h2 class="text-xl font-semibold leading-tight text-gray-800">Affecter un élève au transport</h2></x-slot>
+    <div class="py-8"><div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <form method="POST" action="{{ route('transport.assignments.store') }}" class="space-y-5 rounded-lg bg-white p-6 shadow-sm">
+            @csrf
+            <div><label for="transport_route_id" class="mb-1 block text-sm font-medium text-gray-700">Circuit</label><select id="transport_route_id" name="transport_route_id" required class="block w-full rounded-md border-gray-300 shadow-sm"><option value="">— Sélectionner —</option>@foreach ($routes as $route)<option value="{{ $route->id }}" @selected((string) old('transport_route_id') === (string) $route->id)>{{ $route->name }} ({{ $route->active_assignments ?? $route->capacity }}/{{ $route->capacity }})</option>@endforeach</select>@error('transport_route_id')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="student_id" class="mb-1 block text-sm font-medium text-gray-700">Élève</label><select id="student_id" name="student_id" required class="block w-full rounded-md border-gray-300 shadow-sm"><option value="">— Sélectionner —</option>@foreach ($students as $student)<option value="{{ $student->id }}" @selected((string) old('student_id') === (string) $student->id)>{{ $student->name }}</option>@endforeach</select>@error('student_id')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="pickup_stop" class="mb-1 block text-sm font-medium text-gray-700">Arrêt de ramassage</label><input id="pickup_stop" name="pickup_stop" value="{{ old('pickup_stop') }}" required class="block w-full rounded-md border-gray-300 shadow-sm">@error('pickup_stop')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
+            <div><label for="school_year_id" class="mb-1 block text-sm font-medium text-gray-700">Année scolaire</label><select id="school_year_id" name="school_year_id" class="block w-full rounded-md border-gray-300 shadow-sm"><option value="">— Non précisée —</option>@foreach ($schoolYears as $id => $name)<option value="{{ $id }}" @selected((string) old('school_year_id') === (string) $id)>{{ $name }}</option>@endforeach</select></div>
+            <div class="flex justify-end gap-3"><a href="{{ route('transport.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700">Annuler</a><button class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Affecter l’élève</button></div>
+        </form>
+    </div></div>
+</x-app-layout>

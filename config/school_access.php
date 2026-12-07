@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'roles' => [
+        'administrator' => 'Administrateur',
+        'teacher' => 'Enseignant',
+        'accountant' => 'Comptable',
+        'librarian' => 'Bibliothécaire',
+        'staff' => 'Personnel scolaire',
+    ],
+
+    'permissions' => [
+        'manage-users' => ['administrator'],
+        'manage-settings' => ['administrator'],
+        'manage-students' => ['administrator', 'teacher', 'accountant', 'librarian', 'staff'],
+        'manage-parents' => ['administrator', 'teacher', 'accountant', 'staff'],
+        'manage-admissions' => ['administrator', 'teacher'],
+        'manage-teachers' => ['administrator', 'teacher'],
+        'manage-classrooms' => ['administrator', 'teacher'],
+        'manage-subjects' => ['administrator', 'teacher'],
+        'manage-school-years' => ['administrator', 'teacher'],
+        'manage-grades' => ['administrator', 'teacher'],
+        'manage-attendances' => ['administrator', 'teacher'],
+        'manage-timetables' => ['administrator', 'teacher'],
+        'manage-exams' => ['administrator', 'teacher'],
+        'manage-finance' => ['administrator', 'accountant'],
+        'manage-expenses' => ['administrator', 'accountant'],
+        'manage-library' => ['administrator', 'librarian'],
+        'manage-transport' => ['administrator', 'staff'],
+        'manage-canteen' => ['administrator', 'staff'],
+        'manage-staff' => ['administrator', 'staff'],
+        'manage-payroll' => ['administrator', 'accountant'],
+        'manage-staff-leaves' => ['administrator', 'staff'],
+        'manage-equipment' => ['administrator', 'staff'],
+        'manage-announcements' => ['administrator', 'staff'],
+        'manage-reports' => ['administrator', 'accountant'],
+        'manage-grade-reports' => ['administrator', 'teacher'],
+        'manage-curriculum' => ['administrator', 'teacher'],
+        'manage-blog' => ['administrator'],
+    ],
+];
